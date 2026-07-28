@@ -1,0 +1,6 @@
+{
+  "name": "Podcast AutoEditor",
+  "description": "Edição multicâmera automática para podcasts com inteligência artificial, detecção facial, diarização de voz e movimentos suaves de câmera.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

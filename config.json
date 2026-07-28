@@ -1,0 +1,13 @@
+{
+  "zoom_close": 1.35,
+  "transition_duration": 0.5,
+  "minimum_camera_time": 2.0,
+  "safe_margin": 0.15,
+  "output_resolution": "1920x1080",
+  "fps": 30,
+  "device": "auto",
+  "audio_sample_rate": 44100,
+  "input_dir": "input",
+  "output_dir": "output",
+  "temp_dir": "temp"
+}
