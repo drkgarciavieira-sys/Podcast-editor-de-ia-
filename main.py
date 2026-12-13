@@ -43,6 +43,7 @@ def main():
     logger.info(f"Encontrado(s) {len(input_videos)} vídeo(s) para processamento em lote.")
 
     # 4. Processar cada vídeo
+    failures = 0
     for video_path in input_videos:
         filename = os.path.basename(video_path)
         output_name = f"edited_{filename}"
@@ -66,14 +67,23 @@ def main():
         
         # Passo D: Renderização do Vídeo com Transições Easing Suaves
         renderer = VideoRenderer(config, logger)
-        renderer.render_video(video_path, camera_cuts, face_data, output_path)
-        
+        try:
+            renderer.render_video(video_path, camera_cuts, face_data, output_path)
+        except Exception as exc:
+            failures += 1
+            logger.error(f"Falha ao renderizar {filename}: {exc}")
+            continue
+
         logger.info(f"Processamento concluído com SUCESSO para {filename}!")
         logger.info(f"Vídeo final disponível em: {output_path}")
 
     logger.info("=" * 60)
-    logger.info("  TODOS OS PODCASTS FORAM PROCESSADOS E EDITADOS COM SUCESSO!")
+    if failures:
+        logger.error(f"  {failures} vídeo(s) falharam na renderização. Veja os erros acima.")
+    else:
+        logger.info("  TODOS OS PODCASTS FORAM PROCESSADOS E EDITADOS COM SUCESSO!")
     logger.info("=" * 60)
+    return 1 if failures else 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
